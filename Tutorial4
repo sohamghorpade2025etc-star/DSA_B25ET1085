@@ -1,1 +1,257 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 30
+
+struct Employee
+{
+    int emp_no;
+    char name[20];
+    float salary;
+};
+
+struct Employee st[MAX];
+int n = 0;
+
+
+void create()
+{
+    int i;
+
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter details of Employee %d\n", i + 1);
+
+        printf("Employee Number: ");
+        scanf("%d", &st[i].emp_no);
+
+        printf("Name: ");
+        scanf("%s", st[i].name);
+
+        printf("Salary: ");
+        scanf("%f", &st[i].salary);
+    }
+
+    printf("\nDatabase created successfully!\n");
+}
+
+
+void display()
+{
+    int i;
+
+    if (n == 0)
+    {
+        printf("\nDatabase is empty!\n");
+        return;
+    }
+
+    printf("\n--- Employee Database ---\n");
+    printf("Emp No\tName\tSalary\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d\t%s\t%.2f\n",
+               st[i].emp_no,
+               st[i].name,
+               st[i].salary);
+    }
+}
+
+
+void search()
+{
+    int no, i, found = 0;
+
+    printf("Enter Employee Number to search: ");
+    scanf("%d", &no);
+
+    for (i = 0; i < n; i++)
+    {
+        if (st[i].emp_no == no)
+        {
+            printf("\nEmployee Found!\n");
+            printf("Employee Number: %d\n", st[i].emp_no);
+            printf("Name: %s\n", st[i].name);
+            printf("Salary: %.2f\n", st[i].salary);
+
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("\nEmployee not found!\n");
+}
+
+
+void modify()
+{
+    int no, i, found = 0;
+
+    printf("Enter Employee Number to modify: ");
+    scanf("%d", &no);
+
+    for (i = 0; i < n; i++)
+    {
+        if (st[i].emp_no == no)
+        {
+            printf("Enter new name: ");
+            scanf("%s", st[i].name);
+
+            printf("Enter new salary: ");
+            scanf("%f", &st[i].salary);
+
+            printf("\nEmployee record modified successfully!\n");
+
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("\nEmployee not found!\n");
+}
+
+
+void append()
+{
+    if (n == MAX)
+    {
+        printf("\nDatabase is full!\n");
+        return;
+    }
+
+    printf("\nEnter new employee details\n");
+
+    printf("Employee Number: ");
+    scanf("%d", &st[n].emp_no);
+
+    printf("Name: ");
+    scanf("%s", st[n].name);
+
+    printf("Salary: ");
+    scanf("%f", &st[n].salary);
+
+    n++;
+
+    printf("\nEmployee added successfully!\n");
+}
+
+
+void deleteEmployee()
+{
+    int no, i, j, found = 0;
+
+    printf("Enter Employee Number to delete: ");
+    scanf("%d", &no);
+
+    for (i = 0; i < n; i++)
+    {
+        if (st[i].emp_no == no)
+        {
+            for (j = i; j < n - 1; j++)
+            {
+                st[j] = st[j + 1];
+            }
+
+            n--;
+            found = 1;
+
+            printf("\nEmployee deleted successfully!\n");
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("\nEmployee not found!\n");
+}
+
+
+void sort()
+{
+    int i, j;
+    struct Employee temp;
+
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = 0; j < n - i - 1; j++)
+        {
+            if (st[j].emp_no > st[j + 1].emp_no)
+            {
+                temp = st[j];
+                st[j] = st[j + 1];
+                st[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nDatabase sorted by Employee Number!\n");
+}
+
+
+int main()
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n========== EMPLOYEE DATABASE ==========\n");
+        printf("1. Create\n");
+        printf("2. Display\n");
+        printf("3. Search\n");
+        printf("4. Modify\n");
+        printf("5. Append\n");
+        printf("6. Delete\n");
+        printf("7. Sort\n");
+        printf("8. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                create();
+                break;
+
+            case 2:
+                display();
+                break;
+
+            case 3:
+                search();
+                break;
+
+            case 4:
+                modify();
+                break;
+
+            case 5:
+                append();
+                break;
+
+            case 6:
+                deleteEmployee();
+                break;
+
+            case 7:
+                sort();
+                break;
+
+            case 8:
+                printf("\nProgram terminated.\n");
+                return 0;
+
+            default:
+                printf("\nInvalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+
 
